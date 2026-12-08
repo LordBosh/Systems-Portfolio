@@ -1,7 +1,8 @@
+import os
 from pathlib import Path
 import change_tracker as tracker
 
-DB = Path("demo.db")
+DB = Path(os.environ.get("CHANGE_DB", Path(__file__).parent / "changes.db"))
 if DB.exists(): DB.unlink()
 db = tracker.connect(DB); tracker.init_db(db)
 tracker.add_item(db, "HARNESS-100", "A", "Fictional avionics test harness")

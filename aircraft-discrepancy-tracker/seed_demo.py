@@ -1,7 +1,8 @@
+import os
 from pathlib import Path
 import discrepancy_tracker as tracker
 
-DB = Path("demo.db")
+DB = Path(os.environ.get("DISCREPANCY_DB", Path(__file__).parent / "discrepancies.db"))
 if DB.exists(): DB.unlink()
 db = tracker.connect(DB); tracker.init_db(db)
 one = tracker.open_discrepancy(db, "TRAINER-01", "AVIONICS", "Display intermittently blanks", "joshua")

@@ -1,7 +1,8 @@
+import os
 from pathlib import Path
 import nostalgiabox as app
 
-DB = Path("demo.db")
+DB = Path(os.environ.get("NOSTALGIA_DB", Path(__file__).parent / "nostalgia.db"))
 if DB.exists(): DB.unlink()
 db = app.connect(DB); app.init_db(db)
 fictional = [
