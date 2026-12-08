@@ -1,0 +1,33 @@
+services:
+  demo-app:
+    image: traefik/whoami:v1.10
+    restart: unless-stopped
+    networks: [frontend]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    networks: [frontend]
+    depends_on: [demo-app]
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    restart: unless-stopped
+    ports:
+      - "${MONITOR_PORT:-3001}:3001"
+    volumes:
+      - uptime_data:/app/data
+    networks: [monitoring]
+
+networks:
+  frontend: {}
+  monitoring: {}
+volumes:
+  caddy_data: {}
+  uptime_data: {}
+

@@ -1,0 +1,9 @@
+:80 {
+    reverse_proxy demo-app:80
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy no-referrer
+    }
+}
+
