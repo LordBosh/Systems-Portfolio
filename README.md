@@ -12,10 +12,5 @@ Five clean-room projects connecting avionics integration experience with network
 
 Each directory is designed to become its own GitHub repository. Read its README, run its tests, and make several personal commits before publishing it.
 
-## Safety and data policy
 
-- No Gulfstream, customer, military, controlled, or proprietary data.
-- No copyrighted television episodes or commercials.
-- Example identifiers, test results, aircraft, and media are fictional.
-- Secrets and passwords belong in ignored environment files, never in Git.
 
