@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: joshua-change-control
+    runtime: python
+    plan: free
+    rootDir: engineering-change-tracker
+    buildCommand: pip install -r requirements.txt
+    startCommand: python seed_demo.py && gunicorn app:app --bind 0.0.0.0:$PORT
+    autoDeployTrigger: commit
+
+  - type: web
+    name: joshua-aircraft-discrepancy
+    runtime: python
+    plan: free
+    rootDir: aircraft-discrepancy-tracker
+    buildCommand: pip install -r requirements.txt
+    startCommand: python seed_demo.py && gunicorn app:app --bind 0.0.0.0:$PORT
+    autoDeployTrigger: commit
+
+  - type: web
+    name: joshua-network-lab
+    runtime: python
+    plan: free
+    rootDir: network-design-troubleshooting-lab
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    autoDeployTrigger: commit
+
+  - type: web
+    name: joshua-nostalgiabox
+    runtime: python
+    plan: free
+    rootDir: nostalgiabox
+    buildCommand: pip install -r requirements.txt
+    startCommand: python seed_demo.py && gunicorn app:app --bind 0.0.0.0:$PORT
+    autoDeployTrigger: commit
+
+  - type: web
+    name: joshua-homelab-monitor
+    runtime: python
+    plan: free
+    rootDir: homelab-deployment
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    autoDeployTrigger: commit
