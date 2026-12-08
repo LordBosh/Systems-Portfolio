@@ -10,7 +10,5 @@ Five clean-room projects connecting avionics integration experience with network
 | `nostalgiabox` | Python, media indexing, scheduling, parental controls |
 | `homelab-deployment` | Docker Compose, reverse proxy, monitoring, documentation |
 
-Each directory is designed to become its own GitHub repository. Read its README, run its tests, and make several personal commits before publishing it.
-
 
 
